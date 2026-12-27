@@ -237,6 +237,7 @@ function DiagnosisCard({
       <button
         type="button"
         className="triage-reasoning-button"
+        aria-expanded={open}
         onClick={(event) => {
           event.stopPropagation()
           setOpen((current) => !current)
@@ -367,6 +368,12 @@ function TriagePrototype({
     useState(false)
 
   const bodyRef = useRef<HTMLDivElement>(null)
+  const [analysing, setAnalysing] = useState(false)
+  useEffect(() => {
+    if (!analysing) return
+    const timer = window.setTimeout(() => { setAnalysing(false); setScreen(2); setAnimateDiagnosis(true) }, 850)
+    return () => window.clearTimeout(timer)
+  }, [analysing])
 
   function goTo(nextScreen: Screen) {
     setScreen(nextScreen)
@@ -468,7 +475,8 @@ function TriagePrototype({
                 } ${
                   completed ? "is-complete" : ""
                 }`}
-                disabled={!completed}
+                aria-current={active ? "step" : undefined}
+                disabled={!completed && !active}
                 onClick={() => {
                   if (completed) {
                     goTo(stepNumber as Screen)
@@ -493,7 +501,7 @@ function TriagePrototype({
       {/* Scrollable content */}
       <div
         ref={bodyRef}
-        className="triage-prototype-body"
+        className={`triage-prototype-body screen-${screen}`}
       >
         {screen === 1 && (
           <div>
@@ -588,6 +596,7 @@ function TriagePrototype({
                   >
                     <button
                       type="button"
+                      aria-pressed={selected}
                       className={`triage-symptom ${
                         selected ? "is-selected" : ""
                       }`}
@@ -642,9 +651,11 @@ function TriagePrototype({
             <button
               type="button"
               className="triage-primary-button"
-              onClick={() => goTo(2)}
+              disabled={analysing}
+              aria-busy={analysing}
+              onClick={() => setAnalysing(true)}
             >
-              Run AI analysis →
+              {analysing ? "Preparing simulated results…" : "Run AI analysis →"}
             </button>
           </div>
         )}
@@ -695,8 +706,7 @@ function TriagePrototype({
             </h3>
 
             <p className="triage-screen-description">
-              Before this case trains the AI, choose how
-              the patient data is handled.
+              Choose a simulated patient-data handling option.
             </p>
 
             <div className="triage-decision-summary">
@@ -760,6 +770,7 @@ function TriagePrototype({
                   <button
                     key={option.id}
                     type="button"
+                    aria-pressed={selected}
                     className={`triage-privacy-option ${
                       selected ? "is-selected" : ""
                     }`}
@@ -884,8 +895,8 @@ function TriagePrototype({
                     ? "Clinician override logged"
                     : "AI recommendation approved",
                   privacyChoice === "synth"
-                    ? "Synthetic data used"
-                    : "Anonymised data used",
+                    ? "Synthetic preview selected"
+                    : "Identifier-removal example selected",
                   "Privacy decision logged",
                 ].map((tag) => (
                   <span key={tag}>{tag}</span>
