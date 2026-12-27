@@ -38,7 +38,7 @@ const DIAGNOSES: Diagnosis[] = [
     confidence: 87,
     level: "high",
     reasoning:
-      "Strong pattern match: chest pain, radiating arm pain, elevated heart rate and hypertensive blood pressure in a 58-year-old female patient. Female AMI presentations are frequently atypical, so this model weighted the pattern accordingly using 12,400 comparable cases. ECG and troponin confirmation are strongly recommended before treatment.",
+      "Strong pattern match: chest pain, radiating arm pain, elevated heart rate and recorded blood pressure in a 58-year-old female patient. Female AMI presentations are frequently atypical, so this model weighted the pattern accordingly in this scripted example. ECG and troponin confirmation are strongly recommended before treatment.",
   },
   {
     rank: 2,
@@ -536,14 +536,12 @@ function TriagePrototype({
             <div className="triage-vitals-grid">
               {[
                 {
-                  value: "101.4°",
+                  value: "101.4°F",
                   label: "Temperature",
                   state: "warning",
                 },
                 {
-                  value: "118/82",
-                  label: "Blood pressure",
-                  state: "danger",
+                  value: "118/82", label: "Blood pressure", state: "normal",
                 },
                 {
                   value: "102 bpm",
@@ -744,7 +742,7 @@ function TriagePrototype({
                   title:
                     "Generate synthetic equivalent",
                   description:
-                    "Real data stays inside the hospital. A privacy-safe synthetic version is created for training.",
+                    "Real data stays inside the hospital. An illustrative synthetic record is previewed; privacy is not validated.",
                 },
                 {
                   id: "real" as const,
@@ -752,7 +750,7 @@ function TriagePrototype({
                   title:
                     "Use anonymised real data",
                   description:
-                    "Patient identifiers are removed before the record is used for training.",
+                    "Illustrates identifier removal; anonymity is not established.",
                 },
               ].map((option) => {
                 const selected =
@@ -874,10 +872,9 @@ function TriagePrototype({
                   ? "Clinician override recorded. "
                   : "AI diagnosis approved. "}
                 {privacyChoice === "synth"
-                  ? "Synthetic data generated and queued for model training. "
-                  : "Anonymised real data queued for model training. "}
-                Patient privacy preserved and the audit log
-                updated.
+                  ? "Synthetic record preview selected. "
+                  : "Identifier-removal example selected. "}
+                Demo decision recorded locally. No data is exported or used for training.
               </p>
 
               <div className="triage-complete-tags">
