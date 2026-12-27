@@ -114,3 +114,37 @@ input[type=range]{width:100%;accent-color:#398578}
 @media(max-width:950px){.app-shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:16px 20px;gap:10px}.brand{font-size:22px}.brand-icon{height:32px;width:32px}.side-label,.sidebar-bottom{display:none}.side-nav{display:flex;gap:6px;overflow-x:auto}.side-nav button{width:auto;white-space:nowrap;padding:11px 12px}.topbar{height:55px}.main-content{padding-top:37px}.legacy-wrap .triage-compact .triage-prototype{height:530px}}
 @media(max-width:680px){.lab-grid,.governance-grid{grid-template-columns:1fr}.main-content{padding-bottom:50px}.page-intro h1{font-size:38px}.next-card{flex-direction:column;align-items:flex-start}.next-card button{width:100%}.top-right{display:none}.record-card,.panel{padding:20px}.site-footer{flex-direction:column}.legacy-wrap{padding:4px}.legacy-wrap .triage-compact .triage-prototype{height:clamp(470px,78dvh,670px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Standalone clinical application */
+.clinical-app {
+  --primary:#2455A4; --primary-foreground:#fff;
+  --prototype-background:#fff; --prototype-foreground:#17263B;
+  --prototype-border:#DCE3ED; --prototype-muted:#52647A;
+  --foreground:#17263B; --muted-foreground:#52647A;
+  min-height:100dvh; background:#F3F6FA; padding:24px;
+}
+.clinical-demo-notice {max-width:1120px;margin:0 auto 12px;color:#52647A;font-size:12px;line-height:1.5}
+.clinical-app .triage-compact > div {max-width:1120px;margin:auto}
+.clinical-app .triage-modal-intro,.clinical-app .triage-traffic-lights {display:none}
+.clinical-app .triage-window {border:1px solid #DCE3ED!important;border-radius:12px;box-shadow:none!important}
+.clinical-app .triage-compact .triage-prototype {height:auto;min-height:calc(100dvh - 86px)}
+.clinical-app .triage-titlebar {padding:18px 24px;background:white}
+.clinical-app .triage-brand {font-size:15px}
+.clinical-app .triage-compact .triage-prototype-body {padding:24px;overflow:visible}
+.clinical-app .triage-stepper {padding:0 12px}
+.clinical-app .triage-step {min-height:48px;white-space:normal;text-align:left}
+.clinical-app .triage-prototype-footer {padding:12px 24px}
+.clinical-app button:focus-visible {outline:3px solid #2455A4;outline-offset:2px}
+.clinical-app .triage-symptoms button,.clinical-app .triage-diagnosis-actions button,.clinical-app .triage-privacy-option,.clinical-app .triage-back-button,.clinical-app .triage-secondary-button {min-height:44px}
+@media(max-width:640px){
+ .clinical-app {padding:0}
+ .clinical-demo-notice {padding:10px 14px;margin:0}
+ .clinical-app .triage-window {border-radius:0;border-left:0!important;border-right:0!important}
+ .clinical-app .triage-compact .triage-prototype {height:auto;min-height:calc(100dvh - 60px)}
+ .clinical-app .triage-titlebar,.clinical-app .triage-compact .triage-prototype-body,.clinical-app .triage-prototype-footer {padding:16px}
+ .clinical-app .triage-stepper {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;overflow:visible}
+ .clinical-app .triage-step-wrapper {min-width:0}
+ .clinical-app .triage-step {width:100%;padding:8px 4px;gap:4px;font-size:11px}
+ .clinical-app .triage-step-connector {display:none}
+}
+@media(prefers-reduced-motion:reduce){.clinical-app *, .clinical-app *::before,.clinical-app *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
