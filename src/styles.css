@@ -148,3 +148,42 @@ input[type=range]{width:100%;accent-color:#398578}
  .clinical-app .triage-step-connector {display:none}
 }
 @media(prefers-reduced-motion:reduce){.clinical-app *, .clinical-app *::before,.clinical-app *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Application interaction and viewport refinement */
+.clinical-app {padding:16px; background:#eef2f7; display:flex; flex-direction:column; gap:8px}
+.clinical-app .triage-compact {order:0}
+.clinical-demo-notice {order:1;margin:0 auto;text-align:center;font-size:11px}
+.clinical-app .triage-compact > div {max-width:1280px}
+.clinical-app .triage-window {border:1px solid #d5deeb!important;box-shadow:0 12px 40px #17263b0a!important}
+.clinical-app .triage-titlebar {padding:12px 22px}
+.clinical-app .triage-stepper {display:flex;justify-content:center;background:#f8faff}
+.clinical-app .triage-step {min-height:42px}
+.clinical-app .triage-step.is-active {opacity:1;color:#2455a4;font-weight:700;background:#eaf1ff}
+.clinical-app .triage-step:disabled {opacity:.72}
+.clinical-app .triage-compact .triage-prototype-body {padding:16px 22px;min-height:0;overflow:auto}
+.clinical-app .triage-compact .triage-prototype {height:calc(100dvh - 64px);min-height:0}
+.clinical-app .triage-prototype-footer {padding:8px 22px}
+.clinical-app .triage-prototype-body > div {animation:clinicalEnter .28s ease both}
+.clinical-app .triage-diagnosis-card {padding:12px;margin-bottom:8px;cursor:pointer;transition:box-shadow .18s,border-color .18s,background .18s}
+.clinical-app .triage-diagnosis-card:hover,.clinical-app .triage-diagnosis-card:focus-within {border-color:#7296d3;box-shadow:0 4px 14px #2455a414;background:#fcfdff}
+.clinical-app .triage-confidence-track {height:6px}
+.clinical-app .triage-confidence-fill {transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.clinical-app .triage-symptom,.clinical-app .triage-privacy-option,.clinical-app .triage-primary-button,.clinical-app .triage-approve-button,.clinical-app .triage-override-button,.clinical-app .triage-back-button,.clinical-app .triage-secondary-button {transition:background .18s,border-color .18s,box-shadow .18s,transform .15s}
+.clinical-app button:not(:disabled):active {transform:scale(.98)}
+.clinical-app .triage-symptom:hover,.clinical-app .triage-privacy-option:hover {border-color:#2455a4;box-shadow:0 2px 8px #2455a41a}
+.clinical-app .triage-primary-button:hover:not(:disabled) {box-shadow:0 4px 14px #2455a440;transform:translateY(-1px)}
+.clinical-app .triage-primary-button[aria-busy=true] {opacity:1;cursor:progress;background:linear-gradient(110deg,#2455a4 30%,#4778c5 50%,#2455a4 70%);background-size:220% 100%;animation:clinicalScan 1s linear infinite}
+.clinical-app .triage-complete-icon {animation:clinicalEnter .4s ease both}
+@keyframes clinicalEnter {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes clinicalScan {to{background-position:-220% 0}}
+@media(min-width:900px){
+.clinical-app .screen-2 > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.clinical-app .screen-2 > div > :not(.triage-diagnosis-card) {grid-column:1/-1;margin-bottom:0}
+.clinical-app .screen-2 .triage-diagnosis-actions {flex-direction:column}
+.clinical-app .screen-3 > div {display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:start}
+.clinical-app .screen-3 > div > :not(.triage-privacy-card):not(.triage-synthetic-preview) {grid-column:1/-1;margin-bottom:0}
+.clinical-app .screen-3 .triage-privacy-card {margin:0}
+}
+@media(max-width:899px){.clinical-app .triage-compact .triage-prototype {height:auto;min-height:calc(100dvh - 64px)}.clinical-app .triage-compact .triage-prototype-body {overflow:visible}.clinical-app .triage-stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.clinical-app .triage-step-connector{display:none}}
+@media(max-width:640px){.clinical-app{padding:0}.clinical-app .triage-compact .triage-prototype-body{padding:14px}.clinical-app .triage-titlebar{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.clinical-app *, .clinical-app *::before,.clinical-app *::after{animation:none!important;transition:none!important}}
